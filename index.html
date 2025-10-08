@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: CMOS Standard Cell Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+            max-height: 320px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#005F73] mb-2">Inside the Chip</h1>
+            <p class="text-xl md:text-2xl text-[#0A9396]">A Visual Guide to CMOS Standard Cell Design</p>
+        </header>
+
+        <section id="intro" class="mb-16">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-[#005F73] mb-4">What is a Standard Cell?</h2>
+                <p class="text-lg text-gray-600">Standard cells are the fundamental building blocks of modern digital chips (ASICs). Imagine them as pre-designed, optimized LEGO bricks for logic. The goal of a cell library is to balance three key factors to create efficient and powerful integrated circuits.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#EE9B00]">
+                    <div class="text-5xl mb-3">⚡️</div>
+                    <h3 class="text-2xl font-semibold text-[#CA6702] mb-2">Performance</h3>
+                    <p class="text-gray-600">Designing cells for maximum operational speed to execute instructions faster.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#94D2BD]">
+                    <div class="text-5xl mb-3">📏</div>
+                    <h3 class="text-2xl font-semibold text-[#0A9396] mb-2">Area</h3>
+                    <p class="text-gray-600">Minimizing the physical size of each cell to fit more logic onto a single chip.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-[#AE2012]">
+                    <div class="text-5xl mb-3">🔋</div>
+                    <h3 class="text-2xl font-semibold text-[#9B2226] mb-2">Power</h3>
+                    <p class="text-gray-600">Creating cells that consume the least amount of energy to improve battery life and reduce heat.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gates" class="mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="bg-white p-8 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-[#005F73] mb-2">The Workhorse: 2-Input NAND Gate</h3>
+                    <p class="text-gray-600 mb-6">The NAND gate is a universal gate and a favorite in CMOS design due to its efficient structure. The output is '0' only when both inputs A and B are '1'.</p>
+                    <div class="flex flex-col items-center p-4 border rounded-md bg-gray-50">
+                        <div class="w-full text-center font-bold text-red-600 mb-2">VDD</div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="flex flex-row gap-8 items-center p-4 rounded bg-red-100 border border-red-300">
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-10 border-2 border-red-500 rounded text-center flex items-center justify-center font-semibold bg-white">PMOS A</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-10 border-2 border-red-500 rounded text-center flex items-center justify-center font-semibold bg-white">PMOS B</div>
+                            </div>
+                        </div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="font-mono font-bold text-lg my-2 text-[#005F73]">Y = (A.B)'</div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="flex flex-col items-center p-4 rounded bg-blue-100 border border-blue-300">
+                             <div class="w-16 h-10 border-2 border-blue-500 rounded text-center flex items-center justify-center font-semibold bg-white mb-1">NMOS A</div>
+                             <div class="w-2 h-2 bg-gray-400"></div>
+                             <div class="w-16 h-10 border-2 border-blue-500 rounded text-center flex items-center justify-center font-semibold bg-white mt-1">NMOS B</div>
+                        </div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="w-full text-center font-bold text-blue-600 mt-2">VSS</div>
+                    </div>
+                    <div class="mt-6">
+                        <h4 class="text-lg font-semibold text-[#0A9396]">Sizing Insight:</h4>
+                        <p class="text-gray-600">The two NMOS transistors are in series, so they must be made ~2x wider to maintain the same conductivity as a baseline inverter. This is an efficient use of area.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-lg shadow-xl">
+                    <h3 class="text-2xl font-bold text-[#005F73] mb-2">The Alternative: 2-Input NOR Gate</h3>
+                    <p class="text-gray-600 mb-6">The NOR gate is also universal, but less common in large-scale designs. Its output is '0' if either input A or B is '1'.</p>
+                    <div class="flex flex-col items-center p-4 border rounded-md bg-gray-50">
+                        <div class="w-full text-center font-bold text-red-600 mb-2">VDD</div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="flex flex-col items-center p-4 rounded bg-red-100 border border-red-300">
+                             <div class="w-16 h-10 border-2 border-red-500 rounded text-center flex items-center justify-center font-semibold bg-white mb-1">PMOS A</div>
+                             <div class="w-2 h-2 bg-gray-400"></div>
+                             <div class="w-16 h-10 border-2 border-red-500 rounded text-center flex items-center justify-center font-semibold bg-white mt-1">PMOS B</div>
+                        </div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="font-mono font-bold text-lg my-2 text-[#005F73]">Y = (A+B)'</div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="flex flex-row gap-8 items-center p-4 rounded bg-blue-100 border border-blue-300">
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-10 border-2 border-blue-500 rounded text-center flex items-center justify-center font-semibold bg-white">NMOS A</div>
+                            </div>
+                            <div class="flex flex-col items-center">
+                                <div class="w-16 h-10 border-2 border-blue-500 rounded text-center flex items-center justify-center font-semibold bg-white">NMOS B</div>
+                            </div>
+                        </div>
+                        <div class="w-2 h-4 bg-gray-400"></div>
+                        <div class="w-full text-center font-bold text-blue-600 mt-2">VSS</div>
+                    </div>
+                     <div class="mt-6">
+                        <h4 class="text-lg font-semibold text-[#0A9396]">Sizing Insight:</h4>
+                        <p class="text-gray-600">The PMOS transistors are in series. Since PMOS has lower mobility, they must be made significantly wider (~4x a baseline NMOS) to achieve symmetrical drive strength, leading to a larger cell area.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="comparison" class="mb-16 bg-white p-8 rounded-lg shadow-xl">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-[#005F73] mb-4">NAND vs. NOR: The Showdown</h2>
+                <p class="text-lg text-gray-600">When comparing standard cells of the same input count, the NAND gate consistently outperforms the NOR gate in the key metrics of area and speed. This is why complex logic is almost always synthesized using NAND gates in modern CMOS processes.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-center text-xl font-semibold text-[#0A9396] mb-4">Relative Cell Area</h3>
+                    <div class="chart-container">
+                        <canvas id="areaChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-center text-xl font-semibold text-[#0A9396] mb-4">Relative Propagation Delay</h3>
+                    <div class="chart-container">
+                        <canvas id="delayChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="layout" class="mb-12">
+             <div class="text-center max-w-3xl mx-auto mb-10">
+                <h2 class="text-3xl font-bold text-[#005F73] mb-4">The Blueprint: Physical Design Rules</h2>
+                <p class="text-lg text-gray-600">Creating a robust library cell isn't just about the circuit schematic. It involves adhering to strict physical layout rules that enable automated tools to place millions of cells together and wire them up correctly. These rules ensure uniformity and manufacturability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 items-start">
+                <div class="bg-white p-4 rounded-lg shadow-md h-full">
+                    <h4 class="font-bold text-[#CA6702]">1. Fixed Height</h4>
+                    <p class="text-sm text-gray-600">All cells share a constant height to fit into standard rows with power rails (VDD/VSS).</p>
+                </div>
+                <div class="flex items-center justify-center mt-8 text-2xl text-gray-400">→</div>
+                 <div class="bg-white p-4 rounded-lg shadow-md h-full">
+                    <h4 class="font-bold text-[#CA6702]">2. Well Proximity</h4>
+                    <p class="text-sm text-gray-600">PMOS transistors are placed in an N-Well, defining the vertical stack on the silicon wafer.</p>
+                </div>
+                <div class="flex items-center justify-center mt-8 text-2xl text-gray-400">→</div>
+                 <div class="bg-white p-4 rounded-lg shadow-md h-full">
+                    <h4 class="font-bold text-[#CA6702]">3. Euler Path Ordering</h4>
+                    <p class="text-sm text-gray-600">Transistors are ordered to minimize internal connections, reducing cell width and parasitic capacitance.</p>
+                </div>
+            </div>
+             <div class="flex justify-end my-4">
+                <div class="text-2xl text-gray-400 transform -rotate-90 md:rotate-0">→</div>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-start float-right w-full lg:w-3/5">
+                 <div class="bg-white p-4 rounded-lg shadow-md h-full">
+                    <h4 class="font-bold text-[#CA6702]">4. Pin Placement</h4>
+                    <p class="text-sm text-gray-600">I/O pins must align to a predefined routing grid for automated wiring.</p>
+                </div>
+                <div class="flex items-center justify-center mt-8 text-2xl text-gray-400">→</div>
+                 <div class="bg-white p-4 rounded-lg shadow-md h-full">
+                    <h4 class="font-bold text-[#CA6702]">5. Compaction</h4>
+                    <p class="text-sm text-gray-600">The final layout is compressed to the smallest possible area while obeying all design rules.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center p-6 bg-[#005F73] text-white mt-16">
+        <p>An infographic on CMOS Standard Cell fundamentals. October 2025.</p>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+
+        const areaCtx = document.getElementById('areaChart').getContext('2d');
+        const areaChart = new Chart(areaCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2-Input NAND', '2-Input NOR'],
+                datasets: [{
+                    label: 'Relative Area',
+                    data: [1.0, 1.5],
+                    backgroundColor: ['#94D2BD', '#EE9B00'],
+                    borderColor: ['#0A9396', '#CA6702'],
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Area (Normalized Units)'
+                        }
+                    }
+                }
+            }
+        });
+
+        const delayCtx = document.getElementById('delayChart').getContext('2d');
+        const delayChart = new Chart(delayCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2-Input NAND', '2-Input NOR'],
+                datasets: [{
+                    label: 'Relative Delay',
+                    data: [1.0, 1.4],
+                    backgroundColor: ['#94D2BD', '#EE9B00'],
+                    borderColor: ['#0A9396', '#CA6702'],
+                    borderWidth: 2,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Delay (Normalized Units)'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
